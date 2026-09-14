@@ -4,8 +4,8 @@ export const company = {
   tagline: 'AI software pro profesionály',
   url: 'https://duzi.tech',
   email: 'info@duzi.tech',
-  tel: '+420 704 397 696',
-  telHref: 'tel:+420704397696',
+  tel: '+420 774 887 910',
+  telHref: 'tel:+420774887910',
   address: {
     street: 'Smetanova 769',
     city: 'Studénka',
