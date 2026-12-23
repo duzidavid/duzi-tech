@@ -24,7 +24,7 @@ export function Hero() {
             <a href="#ai-v-praxi" className={primaryButton}>
               Vyzkoušet AI
             </a>
-            <Link href="/poptavka" className={secondaryButton}>
+            <Link href="/pro-firmy" className={secondaryButton}>
               Nabídka pro firmy
             </Link>
           </div>

@@ -42,10 +42,10 @@ export function Header() {
             </a>
           ))}
           <Link
-            href="/poptavka"
+            href="/pro-firmy"
             className="mt-2 inline-flex min-h-[44px] items-center justify-center rounded-[9px] bg-brand-strong px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-dark lg:mt-0"
           >
-            Poptat služby
+            Pro firmy
           </Link>
         </nav>
 

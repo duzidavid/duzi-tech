@@ -54,13 +54,13 @@ export function Services() {
         <div className="mt-5 flex flex-wrap items-center justify-between gap-x-10 gap-y-5 rounded-[14px] border border-brand/40 bg-brand/10 p-7">
           <div className="max-w-[40em]">
             <h3 className="text-[1.375rem] font-semibold leading-tight tracking-tight text-slate-900 dark:text-slate-50">
-              Potřebujete AI ve své firmě?
+              Co u vás pořád někdo přepisuje?
             </h3>
             <p className="mt-2 leading-relaxed text-slate-600 dark:text-slate-300">
-              Podívejte se, co umíme převzít a jak zakázka probíhá. Poptávku pošlete rovnou z webu.
+              Podívejte se, jakou práci od vašich lidí převezme AI a co z toho budete mít.
             </p>
           </div>
-          <Link href="/poptavka" className={primaryButton}>
+          <Link href="/pro-firmy" className={primaryButton}>
             Nabídka pro firmy
           </Link>
         </div>

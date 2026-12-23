@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${company.url}/poptavka`,
+      url: `${company.url}/pro-firmy`,
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.8,
