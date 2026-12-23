@@ -1,91 +1,52 @@
 import { Container } from './Container';
-import { SectionEyebrow } from './SectionEyebrow';
+import { SectionHeading } from './SectionHeading';
 import { ServiceCard } from './ServiceCard';
-
-const iconCode = (
-  <svg
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="#1D9E75"
-    strokeWidth="1.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <polyline points="16 18 22 12 16 6" />
-    <polyline points="8 6 2 12 8 18" />
-  </svg>
-);
-
-const iconChat = (
-  <svg
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="#1D9E75"
-    strokeWidth="1.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-  </svg>
-);
-
-const iconCap = (
-  <svg
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="#1D9E75"
-    strokeWidth="1.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-    <path d="M6 12v5c3 3 9 3 12 0v-5" />
-  </svg>
-);
 
 const services = [
   {
-    title: 'AI Software Development',
+    title: 'Vývoj AI na míru',
     description:
-      'Vyvíjíme AI aplikace na míru pro specifické profesní domény. Specializace na právo, ale rozšiřujeme do dalších odvětví.',
-    icon: iconCode,
+      'AI, která čte vaše dokumenty, vytáhne z nich údaje nebo odpovídá z firemních znalostí.',
+    note: 'Od návrhu až po předání',
+    icon: <path d="m8 7-5 5 5 5M16 7l5 5-5 5" />,
   },
   {
-    title: 'IT Konzultace',
+    title: 'Propojení systémů',
     description:
-      'Pomáháme firmám integrovat AI smysluplně. Architektura, výběr modelů, GDPR a EU AI Act compliance, prompt engineering.',
-    icon: iconChat,
+      'AI napojíme na e-mail, tabulky nebo program, který už používáte. Lidé nemusí měnit zaběhnutý postup.',
+    note: 'Bez přechodu na nový program',
+    icon: <path d="M9 7H7a5 5 0 0 0 0 10h2M15 7h2a5 5 0 0 1 0 10h-2M8.5 12h7" />,
   },
   {
-    title: 'Školení & vzdělávání',
+    title: 'Konzultace',
+    description: 'Pomůžeme vybrat, kde má AI smysl, jaký model použít a jak splnit GDPR a AI Act.',
+    note: 'Výsledkem je konkrétní doporučení',
+    icon: <path d="M4 5h16v11H9l-5 4z" />,
+  },
+  {
+    title: 'Školení',
     description:
-      'Praktické kurzy práce s AI nástroji pro odborné týmy. Lektorská činnost.',
-    icon: iconCap,
+      'Praktický kurz práce s AI pro váš tým. Cvičíme na úkolech, které vaši lidé opravdu řeší.',
+    note: 'Pro odborné týmy',
+    icon: <path d="m2 9 10-5 10 5-10 5zM6 11.5V17c3 2.6 9 2.6 12 0v-5.5M22 9v6" />,
   },
 ];
 
 export function Services() {
   return (
-    <section id="sluzby" className="border-t border-slate-200/70 py-24 sm:py-32 dark:border-slate-800/70">
+    <section
+      id="sluzby"
+      className="border-t border-slate-200 py-16 lg:py-24 dark:border-slate-800"
+    >
       <Container>
-        <div className="max-w-2xl">
-          <SectionEyebrow>Služby</SectionEyebrow>
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-50">
-            Co děláme
-          </h2>
-          <p className="mt-4 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-            Vyvíjíme, radíme a vzděláváme.
-          </p>
-        </div>
-        <div className="mt-16 grid gap-6 md:grid-cols-3">
-          {services.map((s) => (
-            <ServiceCard key={s.title} title={s.title} description={s.description} icon={s.icon} />
+        <SectionHeading
+          eyebrow="Služby"
+          title="Co děláme"
+          description="Vyvíjíme, propojujeme, radíme a vzděláváme."
+        />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {services.map((service) => (
+            <ServiceCard key={service.title} {...service} />
           ))}
         </div>
       </Container>

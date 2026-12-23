@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: `%s — ${company.shortName}`,
   },
   description:
-    'Duzi Tech s.r.o. vyvíjí praktické AI nástroje pro odborníky, kteří potřebují přesnost, rychlost a spolehlivost. Konzultujeme nasazení AI ve firmách a vzděláváme týmy.',
+    'Vyvíjíme AktAI pro české advokáty. Dalším firmám stavíme AI na míru, napojujeme ji na jejich systémy, radíme s nasazením a školíme týmy.',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',

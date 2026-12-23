@@ -4,11 +4,11 @@ import { Logo } from './Logo';
 import { ThemeToggle } from './ThemeToggle';
 
 const navLinks = [
-  { href: '#sluzby', label: 'Co děláme' },
-  { href: '#produkty', label: 'Produkty' },
-  { href: '#ai-v-praxi', label: 'AI v praxi' },
-  { href: '#o-firme', label: 'O firmě' },
-  { href: '#kontakt', label: 'Kontakt' },
+  { href: '/#sluzby', label: 'Co děláme' },
+  { href: '/#produkty', label: 'Produkty' },
+  { href: '/#ai-v-praxi', label: 'AI v praxi' },
+  { href: '/#o-firme', label: 'O firmě' },
+  { href: '/#kontakt', label: 'Kontakt' },
 ];
 
 export function Header() {
@@ -19,7 +19,7 @@ export function Header() {
           href="/"
           className="flex items-center gap-0.5 text-lg tracking-tight text-slate-900 dark:text-slate-100"
         >
-          <Logo size={56} />
+          <Logo size={44} />
           <span>
             <span className="font-bold">Duzi</span>
             <span className="font-light"> Tech</span>
@@ -30,13 +30,13 @@ export function Header() {
 
         <nav
           aria-label="Hlavní navigace"
-          className="absolute left-0 right-0 top-20 hidden flex-col gap-1 border-b border-slate-200 bg-white p-4 peer-checked:flex md:static md:flex md:flex-row md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0 dark:border-slate-800 dark:bg-slate-950 dark:md:bg-transparent"
+          className="absolute left-0 right-0 top-20 hidden flex-col gap-1 border-b border-slate-200 bg-white p-4 peer-checked:flex md:static md:flex md:flex-row md:items-center md:gap-5 lg:gap-8 md:border-0 md:bg-transparent md:p-0 dark:border-slate-800 dark:bg-slate-950 dark:md:bg-transparent"
         >
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-brand md:px-0 md:py-0 dark:text-slate-300 dark:hover:text-brand"
+              className="rounded-md px-3 py-2 text-sm font-medium text-slate-900 transition hover:text-brand-dark md:px-0 dark:text-slate-50 dark:hover:text-brand-light"
             >
               {link.label}
             </a>

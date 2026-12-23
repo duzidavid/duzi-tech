@@ -1,176 +1,135 @@
 import Image from 'next/image';
 import { Container } from './Container';
-import { SectionEyebrow } from './SectionEyebrow';
+import { SectionHeading } from './SectionHeading';
+import { primaryButton, secondaryButton } from './buttonStyles';
+import aktaiContract from '@/public/aktai-smlouva.webp';
 
 const aktaiFeatures = [
-  'Jedinečná práce nad kauzou — AI chat propojuje vaše dokumenty, zákony i judikaturu',
-  'AI analýza právních dokumentů (PDF) — extrakce lhůt, paragrafů, shrnutí',
-  'RAG chat nad 497k paragrafy zákonů a 6 924 rozhodnutími NS / NSS / ÚS',
-  'Automatický výpočet odměn dle advokátního tarifu (vyhl. 258/2024 Sb.)',
-  'Tvorba smluv s AI asistencí a generování právních podání (DOCX)',
-  'Sledování lhůt a správa kauz na jednom místě',
+  'Chat nad kauzou, zákony a judikaturou',
+  'Lhůty a shrnutí přímo z nahraných listin',
+  'Smlouvy a podání s AI, export do Wordu',
+  '817\u00a0772 soudních rozhodnutí a 14\u00a0326 předpisů',
 ];
 
-const aresFeatures = [
-  'Interaktivní graf vazeb — statutární orgán, společníci, propojené firmy',
-  'Živé rozklikávání uzlů přímo v konverzaci (MCP Apps)',
-  'Data z rejstříku ARES — vždy aktuální',
-  'Vyhledání podle názvu i IČO',
-  'Pro due diligence, KYC a kontrolu vazeb',
-  'Open-source, zdarma — připojíte jako vlastní konektor do Claude',
-];
+const card =
+  'rounded-[14px] border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900';
+
+function CompanyGraph() {
+  return (
+    <svg
+      viewBox="50 15 390 160"
+      role="img"
+      aria-label="Schéma vazeb mezi firmami a osobami"
+      className="max-h-[190px] w-full text-slate-900 dark:text-slate-50"
+    >
+      <path
+        d="M220 95 90 45M220 95 80 145M220 95 350 40M220 95 345 150M350 40 415 95M345 150 415 95"
+        strokeWidth="2"
+        className="stroke-slate-400 dark:stroke-slate-600"
+      />
+      <circle cx="220" cy="95" r="25" className="fill-brand" />
+      <g fill="currentColor">
+        <circle cx="90" cy="45" r="14" />
+        <circle cx="350" cy="40" r="14" />
+        <circle cx="345" cy="150" r="14" />
+      </g>
+      <g stroke="currentColor" strokeWidth="3" className="fill-white dark:fill-slate-900">
+        <circle cx="80" cy="145" r="12" />
+        <circle cx="415" cy="95" r="12" />
+      </g>
+    </svg>
+  );
+}
 
 export function Products() {
   return (
     <section
       id="produkty"
-      className="border-t border-slate-200/70 py-24 sm:py-32 dark:border-slate-800/70"
+      className="border-t border-slate-200 bg-slate-50 py-16 lg:py-24 dark:border-slate-800 dark:bg-night"
     >
       <Container>
-        <div className="max-w-2xl">
-          <SectionEyebrow>Produkty</SectionEyebrow>
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-50">
-            Naše produkty
-          </h2>
-          <p className="mt-4 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-            Co u nás vzniká.
-          </p>
-        </div>
+        <SectionHeading
+          eyebrow="Produkty"
+          title="Naše produkty"
+          description="Vlastní software, který vyvíjíme a provozujeme."
+        />
 
-        <article className="mt-16 rounded-xl border border-slate-200 bg-white p-8 transition-all duration-200 hover:border-brand hover:shadow-sm sm:p-10 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-brand">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <article className={`${card} mt-10 grid overflow-hidden lg:grid-cols-2`}>
+          <div className="p-6 sm:p-8 lg:p-10">
             <h3 className="sr-only">AktAI</h3>
             <Image
               src="/aktai-logo.svg"
               alt="AktAI"
               width={3162}
               height={1029}
-              priority={false}
-              className="h-10 w-auto sm:h-12"
+              className="h-auto w-[180px]"
             />
+            <p className="mt-5 text-lg text-slate-900 dark:text-slate-50">
+              AI asistent pro všechny, kdo pracují s právem. Dokumenty, lhůty, zákony i judikatura na
+              jednom místě.
+            </p>
+            <ul className="mt-5 grid gap-3 text-slate-600 dark:text-slate-300">
+              {aktaiFeatures.map((feature) => (
+                <li key={feature} className="flex gap-3">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    className="mt-0.5 shrink-0 text-brand-dark dark:text-brand-light"
+                  >
+                    <path d="M4 10.5 8 14.5 16 6" />
+                  </svg>
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
             <a
               href="https://aktai.cz"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 self-start rounded-md bg-brand px-4 py-2 text-sm font-medium text-white transition hover:bg-brand/90 sm:self-auto"
+              className={`${primaryButton} mt-7`}
             >
               Otevřít aktai.cz
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M7 17 17 7" />
-                <path d="M7 7h10v10" />
-              </svg>
             </a>
           </div>
-
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
-            AI asistent pro všechny, kdo pracují s právem. Analýza dokumentů, výpočet odměn,
-            sledování lhůt a chat nad kauzami, zákony i judikaturou — vše na jednom místě.
-          </p>
-
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-            {aktaiFeatures.map((feature) => (
-              <li
-                key={feature}
-                className="flex gap-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300"
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#1D9E75"
-                  strokeWidth="2.25"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="mt-0.5 shrink-0"
-                  aria-hidden="true"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span>{feature}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="relative min-h-[300px] overflow-hidden bg-[#0b2239]">
+            <Image
+              src={aktaiContract}
+              alt="Editor smluv v AktAI, kde AI navrhla smluvní pokutu"
+              sizes="900px"
+              className="absolute left-8 top-9 h-auto w-[900px] max-w-none rounded-[10px] border border-[#35536c]"
+            />
+          </div>
         </article>
 
-        <article className="mt-8 rounded-xl border border-slate-200 bg-white p-8 transition-all duration-200 hover:border-brand hover:shadow-sm sm:p-10 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-brand">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <h3 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
+        <article
+          className={`${card} mt-5 grid items-center gap-x-12 gap-y-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:p-10`}
+        >
+          <div>
+            <h3 className="text-[1.625rem] font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-50">
               ARES Explorer
             </h3>
+            <p className="mt-2.5 leading-relaxed text-slate-600 dark:text-slate-300">
+              Zadáte IČO a přímo v Claude se vykreslí graf vazeb firmy: statutáři, společníci
+              a propojené společnosti. Hodí se pro prověření obchodního partnera. Nástroj je zdarma
+              a má otevřený kód.
+            </p>
             <a
               href="https://github.com/duzidavid/ares-explorer-mcp"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 self-start rounded-md bg-brand px-4 py-2 text-sm font-medium text-white transition hover:bg-brand/90 sm:self-auto"
+              className={`${secondaryButton} mt-5`}
             >
               Zobrazit na GitHubu
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M7 17 17 7" />
-                <path d="M7 7h10v10" />
-              </svg>
             </a>
           </div>
-
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
-            MCP aplikace, která přímo v Claude vykreslí vlastnické a personální vazby české firmy
-            jako interaktivní graf. Zadáte IČO, rozkliknete uzel — a síť napojených firem a osob se
-            před vámi živě rozroste. Otevřený zdroj nad veřejnými daty z rejstříku ARES.
-          </p>
-
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-            {aresFeatures.map((feature) => (
-              <li
-                key={feature}
-                className="flex gap-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300"
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#1D9E75"
-                  strokeWidth="2.25"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="mt-0.5 shrink-0"
-                  aria-hidden="true"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span>{feature}</span>
-              </li>
-            ))}
-          </ul>
-
-          <p className="mt-8 border-t border-slate-200/70 pt-6 text-sm leading-relaxed text-slate-500 dark:border-slate-800/70 dark:text-slate-400">
-            <span className="font-medium text-slate-700 dark:text-slate-300">Jak vyzkoušet:</span> v Claude
-            připojte konektor{' '}
-            <code className="rounded bg-slate-100 px-1.5 py-0.5 text-[0.8125rem] text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-              https://ares-explorer-mcp.vercel.app/api/mcp
-            </code>{' '}
-            (Customize → Connectors → Add custom connector, vyžaduje placený plán) a napište „Ukaž graf vazeb firmy s IČO 24261980.“
-          </p>
+          <CompanyGraph />
         </article>
       </Container>
     </section>
