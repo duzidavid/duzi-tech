@@ -30,17 +30,23 @@ export function Header() {
 
         <nav
           aria-label="Hlavní navigace"
-          className="absolute left-0 right-0 top-20 hidden flex-col gap-1 border-b border-slate-200 bg-white p-4 peer-checked:flex md:static md:flex md:flex-row md:items-center md:gap-5 lg:gap-8 md:border-0 md:bg-transparent md:p-0 dark:border-slate-800 dark:bg-slate-950 dark:md:bg-transparent"
+          className="absolute left-0 right-0 top-20 hidden flex-col gap-1 border-b border-slate-200 bg-white p-4 peer-checked:flex lg:static lg:flex lg:flex-row lg:items-center lg:gap-7 lg:border-0 lg:bg-transparent lg:p-0 dark:border-slate-800 dark:bg-slate-950 dark:lg:bg-transparent"
         >
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="rounded-md px-3 py-2 text-sm font-medium text-slate-900 transition hover:text-brand-dark md:px-0 dark:text-slate-50 dark:hover:text-brand-light"
+              className="rounded-md px-3 py-2 text-sm font-medium text-slate-900 transition hover:text-brand-dark lg:px-0 dark:text-slate-50 dark:hover:text-brand-light"
             >
               {link.label}
             </a>
           ))}
+          <Link
+            href="/poptavka"
+            className="mt-2 inline-flex min-h-[44px] items-center justify-center rounded-[9px] bg-brand-strong px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-dark lg:mt-0"
+          >
+            Poptat služby
+          </Link>
         </nav>
 
         <div className="flex items-center gap-1">
@@ -48,7 +54,7 @@ export function Header() {
 
           <label
             htmlFor="nav-toggle"
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 md:hidden dark:text-slate-300 dark:hover:bg-slate-800"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 lg:hidden dark:text-slate-300 dark:hover:bg-slate-800"
             aria-hidden="true"
           >
             <svg

@@ -38,13 +38,17 @@ export default function PrivacyPage() {
                     Jaké údaje zpracováváme
                   </h2>
                   <p className="mt-3">
-                    Nepoužíváme analytické ani reklamní nástroje a nemáme kontaktní formulář. Údaje
-                    zpracováváme jen v těchto případech:
+                    Nepoužíváme analytické ani reklamní nástroje. Údaje zpracováváme jen v těchto
+                    případech:
                   </p>
                   <ul className="mt-3 list-disc space-y-2 pl-5">
                     <li>
                       <strong className="font-semibold">Zkouška AI:</strong> text, který vložíte
                       a odešlete, a vaše IP adresa.
+                    </li>
+                    <li>
+                      <strong className="font-semibold">Poptávka:</strong> jméno, e-mail, telefon,
+                      pokud ho vyplníte, popis toho, co potřebujete, a vaše IP adresa.
                     </li>
                     <li>
                       <strong className="font-semibold">E-mail nebo telefon:</strong> údaje, které nám
@@ -70,9 +74,26 @@ export default function PrivacyPage() {
                     obchodních podmínek. Nevkládejte prosím osobní ani důvěrné údaje.
                   </p>
                   <p className="mt-3">
-                    Aby zkoušku nezneužívali roboti, ověřuje návštěvníky služba Cloudflare Turnstile.
-                    Načte se, až když začnete psát nebo kliknete na Analyzovat, a zpracuje IP adresu
-                    a technické údaje o prohlížeči. IP adresu si navíc jednu hodinu pamatujeme,
+                    Odpověď AI není odborná rada a může obsahovat chyby.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">Co se stane s poptávkou</h2>
+                  <p className="mt-3">
+                    Poptávka nám přijde e-mailem a použijeme ji jen k tomu, abychom vám odpověděli
+                    a připravili nabídku. Na webu se neukládá. E-mail si necháme, dokud poptávku
+                    řešíme. Když z ní vznikne zakázka, uchováme ho po dobu, kterou vyžaduje plnění
+                    smlouvy a zákon.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">Ochrana před zneužitím</h2>
+                  <p className="mt-3">
+                    U zkoušky AI a poptávky ověřuje návštěvníky služba Cloudflare Turnstile, aby je
+                    nezneužívali roboti. Načte se, až když začnete psát nebo odesíláte, a zpracuje IP
+                    adresu a technické údaje o prohlížeči. IP adresu si navíc jednu hodinu pamatujeme,
                     abychom omezili počet pokusů.
                   </p>
                 </section>
@@ -80,9 +101,9 @@ export default function PrivacyPage() {
                 <section>
                   <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">Proč údaje zpracováváme</h2>
                   <p className="mt-3">
-                    Zkoušku AI provozujeme, chráníme před zneužitím a na dotazy odpovídáme na základě
-                    oprávněného zájmu. Pokud s námi jednáte o zakázce, zpracováváme údaje kvůli
-                    přípravě a plnění smlouvy.
+                    Zkoušku AI provozujeme, web chráníme před zneužitím a na dotazy odpovídáme na
+                    základě oprávněného zájmu. Údaje z poptávky zpracováváme kvůli jednání o smlouvě
+                    a jejímu plnění.
                   </p>
                 </section>
 
@@ -90,7 +111,8 @@ export default function PrivacyPage() {
                   <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">Komu údaje předáváme</h2>
                   <p className="mt-3">
                     Pomáhají nám tito poskytovatelé: Vercel (hosting), Anthropic (model AI),
-                    Cloudflare (ochrana před roboty) a Upstash (počítání pokusů). Jde o společnosti se
+                    Cloudflare (ochrana před roboty), Upstash (počítání pokusů) a Resend (doručení
+                    poptávky e-mailem). Jde o společnosti se
                     sídlem ve Spojených státech, údaje se proto mohou zpracovávat i mimo Evropskou
                     unii.
                   </p>

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
 import { Redis } from '@upstash/redis';
+import { checkTurnstile, getClientIp, isAllowedOrigin, withinLimit } from '@/lib/requestGuards';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -10,12 +11,6 @@ const PER_IP_LIMIT = 3;
 const PER_IP_WINDOW_SECONDS = 3600;
 const DAILY_GLOBAL_LIMIT = 500;
 const DAILY_WINDOW_SECONDS = 86400;
-
-const ALLOWED_ORIGINS = [
-  'https://duzi.tech',
-  'https://www.duzi.tech',
-  'http://localhost:3000',
-];
 
 const SYSTEM_PROMPT = `Jsi asistent pro analýzu krátkých českých textů (smlouvy, e-maily, zápisy z porad). Vrať VŽDY pouze validní JSON objekt v tomto formátu, bez markdown bloků, bez komentářů, bez preambule:
 
@@ -31,55 +26,6 @@ Pravidla:
 - risks: 1 až 3 položky, každá max 15 slov, faktická rizika nebo nejasnosti
 - Pokud text neobsahuje akční kroky nebo rizika, vrať prázdné pole []
 - Žádný text mimo JSON objekt`;
-
-function getClientIp(req: Request): string {
-  const vercelForwarded = req.headers.get('x-vercel-forwarded-for');
-  if (vercelForwarded) return vercelForwarded.split(',')[0].trim();
-
-  const realIp = req.headers.get('x-real-ip');
-  if (realIp) return realIp;
-
-  const forwarded = req.headers.get('x-forwarded-for');
-  if (forwarded) {
-    const ips = forwarded.split(',').map((s) => s.trim()).filter(Boolean);
-    if (ips.length > 0) return ips[ips.length - 1];
-  }
-
-  return 'unknown';
-}
-
-function isAllowedOrigin(req: Request): boolean {
-  const origin = req.headers.get('origin');
-  if (origin) return ALLOWED_ORIGINS.includes(origin);
-  const referer = req.headers.get('referer');
-  if (referer) return ALLOWED_ORIGINS.some((o) => referer.startsWith(o + '/') || referer === o);
-  return false;
-}
-
-async function verifyTurnstile(token: string, ip: string): Promise<boolean> {
-  const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) {
-    console.error('[ai-demo] TURNSTILE_SECRET_KEY not set');
-    return false;
-  }
-
-  const body = new URLSearchParams();
-  body.append('secret', secret);
-  body.append('response', token);
-  body.append('remoteip', ip);
-
-  try {
-    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-      method: 'POST',
-      body,
-    });
-    const data = (await res.json()) as { success?: boolean };
-    return data.success === true;
-  } catch (err) {
-    console.error('[ai-demo] turnstile verify failed:', err instanceof Error ? err.name : 'unknown');
-    return false;
-  }
-}
 
 export async function POST(req: Request) {
   try {
@@ -109,31 +55,18 @@ export async function POST(req: Request) {
 
     const ip = getClientIp(req);
 
-    if (process.env.TURNSTILE_SECRET_KEY) {
-      if (typeof turnstileToken !== 'string' || !turnstileToken) {
-        return NextResponse.json({ error: 'verification_required' }, { status: 403 });
-      }
-      const verified = await verifyTurnstile(turnstileToken, ip);
-      if (!verified) {
-        return NextResponse.json({ error: 'verification_failed' }, { status: 403 });
-      }
+    const verification = await checkTurnstile(turnstileToken, ip);
+    if (verification !== 'ok') {
+      return NextResponse.json({ error: verification }, { status: 403 });
     }
-    const ipKey = `duzi-tech:ai-demo:${ip}`;
-    const ipCount = await redis.incr(ipKey);
-    if (ipCount === 1) {
-      await redis.expire(ipKey, PER_IP_WINDOW_SECONDS);
-    }
-    if (ipCount > PER_IP_LIMIT) {
+
+    if (!(await withinLimit(redis, `duzi-tech:ai-demo:${ip}`, PER_IP_LIMIT, PER_IP_WINDOW_SECONDS))) {
       return NextResponse.json({ error: 'rate_limited' }, { status: 429 });
     }
 
     const today = new Date().toISOString().slice(0, 10);
     const globalKey = `duzi-tech:ai-demo:global:${today}`;
-    const globalCount = await redis.incr(globalKey);
-    if (globalCount === 1) {
-      await redis.expire(globalKey, DAILY_WINDOW_SECONDS);
-    }
-    if (globalCount > DAILY_GLOBAL_LIMIT) {
+    if (!(await withinLimit(redis, globalKey, DAILY_GLOBAL_LIMIT, DAILY_WINDOW_SECONDS))) {
       return NextResponse.json({ error: 'daily_limit_exceeded' }, { status: 429 });
     }
 

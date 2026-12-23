@@ -1,35 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Container } from './Container';
 import { SectionHeading } from './SectionHeading';
 import { primaryButton } from './buttonStyles';
+import { useTurnstile } from './useTurnstile';
 import { demoSamples, type AnalysisResult, type DemoSample } from '@/lib/demoSamples';
 
-declare global {
-  interface Window {
-    turnstile?: {
-      render: (
-        selector: string | HTMLElement,
-        options: {
-          sitekey: string;
-          callback?: (token: string) => void;
-          'error-callback'?: () => void;
-          'expired-callback'?: () => void;
-          appearance?: 'always' | 'execute' | 'interaction-only';
-          size?: 'normal' | 'compact' | 'invisible';
-        },
-      ) => string;
-      reset: (widgetId: string) => void;
-      remove: (widgetId: string) => void;
-      execute: (widgetId: string) => void;
-    };
-  }
-}
-
 const MAX_INPUT_LENGTH = 500;
-const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 const DEFAULT_ERROR = 'Něco se nepodařilo. Zkuste to prosím znovu za chvíli.';
 const VERIFICATION_ERROR = 'Ověření se nepodařilo. Obnovte prosím stránku a zkuste to znovu.';
@@ -53,84 +32,14 @@ export function AiDemo() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<AnalysisResult | null>(demoSamples[0].result);
   const [error, setError] = useState<string | null>(null);
-  const [waitingForToken, setWaitingForToken] = useState(false);
 
-  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
-  const [shouldLoadTurnstile, setShouldLoadTurnstile] = useState(false);
-  const turnstileWidgetRef = useRef<string | null>(null);
-  const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    if (!TURNSTILE_SITE_KEY || !shouldLoadTurnstile) return;
-
-    const SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-
-    function handleTurnstileFailure() {
-      setTurnstileToken(null);
-      setWaitingForToken((waiting) => {
-        if (waiting) setError(VERIFICATION_ERROR);
-        return false;
-      });
-    }
-
-    function renderWidget() {
-      if (!window.turnstile || !turnstileContainerRef.current || turnstileWidgetRef.current) return;
-      try {
-        turnstileWidgetRef.current = window.turnstile.render(turnstileContainerRef.current, {
-          sitekey: TURNSTILE_SITE_KEY!,
-          appearance: 'interaction-only',
-          callback: (token: string) => setTurnstileToken(token),
-          'error-callback': handleTurnstileFailure,
-          'expired-callback': () => setTurnstileToken(null),
-        });
-      } catch {
-        handleTurnstileFailure();
-      }
-    }
-
-    if (window.turnstile) {
-      renderWidget();
-      return;
-    }
-
-    let script = document.querySelector<HTMLScriptElement>(`script[src="${SCRIPT_SRC}"]`);
-    if (!script) {
-      script = document.createElement('script');
-      script.src = SCRIPT_SRC;
-      script.async = true;
-      script.defer = true;
-      document.head.appendChild(script);
-    }
-    script.addEventListener('load', renderWidget);
-    script.addEventListener('error', handleTurnstileFailure);
-
-    return () => {
-      script?.removeEventListener('load', renderWidget);
-      script?.removeEventListener('error', handleTurnstileFailure);
-      if (window.turnstile && turnstileWidgetRef.current) {
-        try {
-          window.turnstile.remove(turnstileWidgetRef.current);
-        } catch {
-          /* widget may have been removed already */
-        }
-        turnstileWidgetRef.current = null;
-      }
-    };
-  }, [shouldLoadTurnstile]);
-
-  function resetTurnstile() {
-    if (window.turnstile && turnstileWidgetRef.current) {
-      try {
-        window.turnstile.reset(turnstileWidgetRef.current);
-      } catch {
-        /* ignore */
-      }
-    }
-    setTurnstileToken(null);
-  }
+  const turnstile = useTurnstile({
+    onVerified: (token) => void analyze(token),
+    onFailure: () => setError(VERIFICATION_ERROR),
+  });
 
   const tooLong = input.length > MAX_INPUT_LENGTH;
-  const busy = loading || waitingForToken;
+  const busy = loading || turnstile.waiting;
   const canSubmit = input.trim().length > 0 && !tooLong && !busy;
   const activeSample = demoSamples.find((sample) => sample.text === input);
   const showsSampleResult = Boolean(result && activeSample?.result === result);
@@ -151,23 +60,10 @@ export function AiDemo() {
     if (!canSubmit) return;
     setError(null);
     setResult(null);
-    if (TURNSTILE_SITE_KEY && !turnstileToken) {
-      setShouldLoadTurnstile(true);
-      setWaitingForToken(true);
-      return;
-    }
-    void analyze();
+    turnstile.verify();
   }
 
-  useEffect(() => {
-    if (!waitingForToken || !turnstileToken) return;
-    setWaitingForToken(false);
-    void analyze();
-    // Odeslání spouští jen příchod tokenu, na který uživatel po kliknutí čeká.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [waitingForToken, turnstileToken]);
-
-  async function analyze() {
+  async function analyze(turnstileToken: string | null) {
     setLoading(true);
     try {
       const res = await fetch('/api/ai-demo', {
@@ -193,7 +89,7 @@ export function AiDemo() {
       setError(DEFAULT_ERROR);
     } finally {
       setLoading(false);
-      resetTurnstile();
+      turnstile.reset();
     }
   }
 
@@ -248,7 +144,7 @@ export function AiDemo() {
               id="ai-demo-input"
               value={input}
               onChange={(e) => handleInputChange(e.target.value)}
-              onFocus={() => setShouldLoadTurnstile(true)}
+              onFocus={() => turnstile.preload()}
               readOnly={busy}
               placeholder="Sem vložte text k analýze…"
               className="mt-2 min-h-[340px] w-full flex-1 resize-none bg-transparent text-[1.0625rem] leading-relaxed text-slate-900 placeholder:text-slate-500 focus:outline-none sm:min-h-[220px] dark:text-slate-50 dark:placeholder:text-slate-400"
@@ -277,7 +173,7 @@ export function AiDemo() {
                 disabled={!canSubmit}
                 className={`${primaryButton} min-w-[142px] disabled:cursor-not-allowed disabled:opacity-60`}
               >
-                {waitingForToken ? 'Ověřuji…' : loading ? 'Analyzuji…' : 'Analyzovat'}
+                {turnstile.waiting ? 'Ověřuji…' : loading ? 'Analyzuji…' : 'Analyzovat'}
               </button>
             </div>
           </div>
@@ -289,7 +185,7 @@ export function AiDemo() {
           >
             {busy && (
               <div className="space-y-6">
-                <p className={label}>{waitingForToken ? 'Ověřuji, že nejste robot' : 'AI čte váš text'}</p>
+                <p className={label}>{turnstile.waiting ? 'Ověřuji, že nejste robot' : 'AI čte váš text'}</p>
                 {['w-full', 'w-4/5', 'w-3/4'].map((width) => (
                   <div
                     key={width}
@@ -351,7 +247,7 @@ export function AiDemo() {
           </div>
         </div>
 
-        <div ref={turnstileContainerRef} className="mt-4 flex justify-center empty:hidden" />
+        <div ref={turnstile.containerRef} className="mt-4 flex justify-center empty:hidden" />
 
         <p className="mt-5 max-w-[52em] text-sm leading-relaxed text-slate-500 dark:text-slate-400">
           Text zpracuje model Claude od společnosti Anthropic. My ho neukládáme. Nevkládejte prosím

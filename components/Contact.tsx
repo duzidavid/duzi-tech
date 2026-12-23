@@ -1,5 +1,7 @@
+import Link from 'next/link';
 import { Container } from './Container';
 import { SectionHeading } from './SectionHeading';
+import { primaryButton } from './buttonStyles';
 import { company, formattedAddress } from '@/lib/company';
 
 const details = [
@@ -32,6 +34,9 @@ export function Contact() {
               {company.tel}
             </a>
           </div>
+          <Link href="/poptavka" className={`${primaryButton} mt-6`}>
+            Poslat poptávku
+          </Link>
         </div>
         <dl className="grid gap-4 rounded-[14px] border border-slate-200 bg-white p-7 dark:border-slate-800 dark:bg-slate-900">
           {details.map((detail) => (

@@ -2,7 +2,9 @@ import Image from 'next/image';
 import { Container } from './Container';
 import { SectionHeading } from './SectionHeading';
 import { primaryButton, secondaryButton } from './buttonStyles';
-import aktaiContract from '@/public/aktai-smlouva.webp';
+import { ThemedImage } from './ThemedImage';
+import aktaiContractDark from '@/public/aktai-smlouva.webp';
+import aktaiContractLight from '@/public/aktai-smlouva-svetly.webp';
 
 const aktaiFeatures = [
   'Chat nad kauzou, zákony a judikaturou',
@@ -98,12 +100,13 @@ export function Products() {
               Otevřít aktai.cz
             </a>
           </div>
-          <div className="relative min-h-[300px] overflow-hidden bg-[#0b2239]">
-            <Image
-              src={aktaiContract}
+          <div className="relative min-h-[300px] overflow-hidden bg-[#dcece5] dark:bg-[#0b2239]">
+            <ThemedImage
+              light={aktaiContractLight}
+              dark={aktaiContractDark}
               alt="Editor smluv v AktAI, kde AI navrhla smluvní pokutu"
               sizes="900px"
-              className="absolute left-8 top-9 h-auto w-[900px] max-w-none rounded-[10px] border border-[#35536c]"
+              className="absolute left-8 top-9 h-auto w-[900px] max-w-none rounded-[10px] border border-slate-300 dark:border-[#35536c]"
             />
           </div>
         </article>

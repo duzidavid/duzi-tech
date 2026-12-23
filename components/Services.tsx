@@ -1,6 +1,8 @@
+import Link from 'next/link';
 import { Container } from './Container';
 import { SectionHeading } from './SectionHeading';
 import { ServiceCard } from './ServiceCard';
+import { primaryButton } from './buttonStyles';
 
 const services = [
   {
@@ -48,6 +50,19 @@ export function Services() {
           {services.map((service) => (
             <ServiceCard key={service.title} {...service} />
           ))}
+        </div>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-x-10 gap-y-5 rounded-[14px] border border-brand/40 bg-brand/10 p-7">
+          <div className="max-w-[40em]">
+            <h3 className="text-[1.375rem] font-semibold leading-tight tracking-tight text-slate-900 dark:text-slate-50">
+              Potřebujete AI ve své firmě?
+            </h3>
+            <p className="mt-2 leading-relaxed text-slate-600 dark:text-slate-300">
+              Podívejte se, co umíme převzít a jak zakázka probíhá. Poptávku pošlete rovnou z webu.
+            </p>
+          </div>
+          <Link href="/poptavka" className={primaryButton}>
+            Nabídka pro firmy
+          </Link>
         </div>
       </Container>
     </section>

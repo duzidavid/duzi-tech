@@ -1,9 +1,12 @@
-import Image from 'next/image';
+import Link from 'next/link';
 import { Container } from './Container';
+import { ThemedImage } from './ThemedImage';
 import { primaryButton, secondaryButton } from './buttonStyles';
 import { company } from '@/lib/company';
-import aktaiCase from '@/public/aktai-kauza.webp';
-import aktaiPhone from '@/public/aktai-mobil.webp';
+import aktaiCaseDark from '@/public/aktai-kauza.webp';
+import aktaiCaseLight from '@/public/aktai-kauza-svetly.webp';
+import aktaiPhoneDark from '@/public/aktai-mobil.webp';
+import aktaiPhoneLight from '@/public/aktai-mobil-svetly.webp';
 
 export function Hero() {
   return (
@@ -21,9 +24,9 @@ export function Hero() {
             <a href="#ai-v-praxi" className={primaryButton}>
               Vyzkoušet AI
             </a>
-            <a href="#kontakt" className={secondaryButton}>
-              Probrat projekt
-            </a>
+            <Link href="/poptavka" className={secondaryButton}>
+              Nabídka pro firmy
+            </Link>
           </div>
           <p className="mt-8 text-[0.9375rem] text-slate-500 dark:text-slate-400">
             Česká firma ze Studénky, IČO {company.ico}
@@ -31,19 +34,19 @@ export function Hero() {
         </div>
 
         <div className="relative h-[420px] lg:h-[540px]">
-          <Image
-            src={aktaiCase}
+          <ThemedImage
+            light={aktaiCaseLight}
+            dark={aktaiCaseDark}
             alt="AktAI na počítači: detail kauzy s lhůtou pro odvolání"
-            priority
             sizes="740px"
-            className="absolute left-[16%] top-0 h-auto w-[740px] max-w-none rounded-xl border border-[#2a4660]"
+            className="absolute left-[16%] top-0 h-auto w-[740px] max-w-none rounded-xl border border-slate-300 dark:border-[#2a4660]"
           />
-          <Image
-            src={aktaiPhone}
+          <ThemedImage
+            light={aktaiPhoneLight}
+            dark={aktaiPhoneDark}
             alt="AktAI v telefonu: lhůta označená jako návrh AI"
-            priority
             sizes="224px"
-            className="absolute bottom-0 left-0 h-auto w-[170px] rounded-[26px] border-[6px] border-[#01060f] shadow-[0_22px_44px_rgba(0,5,15,0.55)] lg:w-[224px]"
+            className="absolute bottom-0 left-0 h-auto w-[170px] rounded-[26px] border-[6px] border-slate-900 shadow-[0_18px_36px_rgba(15,23,42,0.28)] lg:w-[224px] dark:border-[#01060f] dark:shadow-[0_22px_44px_rgba(0,5,15,0.55)]"
           />
         </div>
       </Container>
