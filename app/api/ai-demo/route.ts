@@ -72,16 +72,19 @@ export async function POST(req: Request) {
 
     const response = await anthropic.messages.create(
       {
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: 400,
+        model: 'claude-haiku-5-5',
+        // Limit zahrnuje i přemýšlení modelu, nejen samotnou odpověď.
+        max_tokens: 2000,
+        output_config: { effort: 'low' },
         system: SYSTEM_PROMPT,
         messages: [{ role: 'user', content: text }],
       },
       { timeout: 8000 },
     );
 
-    const block = response.content[0];
-    if (!block || block.type !== 'text') {
+    // Před textem může být blok s přemýšlením, proto se nebere první blok.
+    const block = response.content.find((b): b is Anthropic.TextBlock => b.type === 'text');
+    if (response.stop_reason === 'refusal' || !block) {
       return NextResponse.json({ error: 'unexpected_response' }, { status: 500 });
     }
 
