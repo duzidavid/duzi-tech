@@ -38,8 +38,7 @@ export default function PrivacyPage() {
                     Jaké údaje zpracováváme
                   </h2>
                   <p className="mt-3">
-                    Nepoužíváme analytické ani reklamní nástroje. Údaje zpracováváme jen v těchto
-                    případech:
+                    Nepoužíváme reklamní nástroje. Údaje zpracováváme jen v těchto případech:
                   </p>
                   <ul className="mt-3 list-disc space-y-2 pl-5">
                     <li>
@@ -51,6 +50,10 @@ export default function PrivacyPage() {
                       sami sdělíte.
                     </li>
                     <li>
+                      <strong className="font-semibold">Měření návštěvnosti:</strong> souhrnné
+                      údaje o návštěvách, podrobněji níže.
+                    </li>
+                    <li>
                       <strong className="font-semibold">Provoz webu:</strong> technické údaje
                       o požadavku, například IP adresa a typ prohlížeče, které zpracovává
                       poskytovatel hostingu.
@@ -58,6 +61,20 @@ export default function PrivacyPage() {
                   </ul>
                   <p className="mt-3">
                     Volbu světlého nebo tmavého režimu si ukládá váš prohlížeč. Nám se neposílá.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">Měření návštěvnosti</h2>
+                  <p className="mt-3">
+                    Službou Vercel Web Analytics měříme, kolik lidí na web přijde, které stránky si
+                    otevřou, odkud přišli, z jakého přibližného místa a na jakém zařízení
+                    a prohlížeči. Počítáme také kliknutí na náš e-mail a telefon.
+                  </p>
+                  <p className="mt-3">
+                    Měření neukládá do vašeho prohlížeče cookies. Návštěvy rozlišuje podle otisku
+                    vytvořeného z technických údajů požadavku, který se po 24 hodinách zahodí. Vidíme
+                    jen souhrnná čísla a nepoznáme z nich, kdo jste.
                   </p>
                 </section>
 
@@ -87,8 +104,9 @@ export default function PrivacyPage() {
                 <section>
                   <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">Proč údaje zpracováváme</h2>
                   <p className="mt-3">
-                    Zkoušku AI provozujeme, web chráníme před zneužitím a na dotazy odpovídáme na
-                    základě oprávněného zájmu. Když s námi jednáte o zakázce, zpracováváme údaje
+                    Zkoušku AI provozujeme, návštěvnost měříme, web chráníme před zneužitím a na
+                    dotazy odpovídáme na základě oprávněného zájmu. Měření nám ukazuje, co lidi na
+                    webu zajímá a co máme zlepšit. Když s námi jednáte o zakázce, zpracováváme údaje
                     kvůli přípravě a plnění smlouvy.
                   </p>
                 </section>
@@ -96,7 +114,8 @@ export default function PrivacyPage() {
                 <section>
                   <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">Komu údaje předáváme</h2>
                   <p className="mt-3">
-                    Pomáhají nám tito poskytovatelé: Vercel (hosting), Anthropic (model AI),
+                    Pomáhají nám tito poskytovatelé: Vercel (hosting a měření
+                    návštěvnosti), Anthropic (model AI),
                     Cloudflare (ochrana před roboty) a Upstash (počítání pokusů). Jde o společnosti se
                     sídlem ve Spojených státech, údaje se proto mohou zpracovávat i mimo Evropskou
                     unii.
